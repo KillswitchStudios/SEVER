@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEVER: Ink &amp; Steel</title>
+<meta name="description" content="SEVER: Ink & Steel is a parry duelling game. One Blade. One Opponent. Do Not Hesitate. Wishlist on Steam and read the latest patch notes.">
+<meta property="og:title" content="SEVER: Ink & Steel">
+<meta property="og:description" content="One Blade. One Opponent. Do Not Hesitate. Patch notes, trailer and the Discord.">
+<meta property="og:image" content="{{url}}media/site/share.jpg">
+<meta property="og:url" content="{{url}}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131017">
+<link rel="icon" href="media/site/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131017;--panel:#1d1823;--ink:#eee8de;--dim:#b3aab8;--acc:#e6965a;--vio:#c278ff;--red:#c8302c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.hero{position:relative;min-height:min(62vw,620px);background:#0c0a0e url(media/site/hero.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,16,23,.85) 0%,rgba(19,16,23,.35) 45%,rgba(19,16,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(19,16,23,0) 35%)}
+.hero .in{position:relative;z-index:1;max-width:1000px;width:100%;margin:0 auto;padding:40px 16px 28px}
+.hero img{width:min(420px,70vw);display:block}
+.tag{font-family:"Barlow Condensed",sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:.02em;margin:14px 0 18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.steam{background:var(--acc);color:#1a1210}
+.btn.disc{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:1.05}
+.section{font-size:40px;margin:44px 0 14px}
+.trailer{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
+p{max-width:68ch}
+.update{background:var(--panel);border-radius:10px;margin:0 0 18px;overflow:hidden}
+.update summary{list-style:none;cursor:pointer;padding:18px 20px}
+.update summary::-webkit-details-marker{display:none}
+.update summary h2{font-size:34px;margin:6px 0 4px;color:var(--ink)}
+.kind{color:var(--vio);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-right:12px}
+.date{color:var(--dim);font-size:14px}
+.more{color:var(--acc);font-size:14px}
+details[open] .more{display:none}
+.update > details > *:not(summary){margin-left:20px;margin-right:20px}
+.update .uhead{display:block;width:calc(100% - 40px);border-radius:6px}
+.dek{color:var(--dim);font-size:17px}
+.update h3{font-size:28px;color:var(--acc);margin:30px 20px 6px}
+.update ul{padding-left:20px}
+.sub{font-weight:600;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:14px 20px 8px}
+.grid.one{grid-template-columns:minmax(0,640px)}
+figure{margin:0;background:var(--bg);border-radius:8px;overflow:hidden}
+figure video,figure img{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:10px 12px;font-size:15px;color:var(--dim)}
+figcaption b{display:block;color:var(--ink)}
+.perma{font-size:14px;margin-bottom:20px}
+footer{max-width:1000px;margin:0 auto;padding:24px 16px 48px;color:var(--dim);font-size:14px;border-top:1px solid #2c2533;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+@media (max-width:600px){.hero{min-height:420px;background-position:70% center}.update summary h2{font-size:28px}}
+</style></head><body>
+<header class="hero"><div class="in">
+<img src="media/site/logo.png" alt="SEVER: Ink & Steel">
+<p class="tag">One Blade. One Opponent. Do Not Hesitate.</p>
+<div class="btns"><a class="btn steam" href="{{wishlist}}">Wishlist on Steam</a><a class="btn disc" href="{{discord}}">Join the Discord</a></div>
+</div></header>
+<main>
+<h1 class="section">Trailer</h1>
+<video class="trailer" src="media/site/trailer.mp4" poster="media/site/trailer_poster.jpg" controls preload="none" playsinline></video>
+<h1 class="section" id="patch-notes">Patch notes</h1>
+{{notes}}
+</main>
+<footer><span>&copy; 2026 {{studio}}</span><a href="{{wishlist}}">Steam</a><a href="{{discord}}">Discord</a></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.25});
+document.querySelectorAll('figure video').forEach(v=>io.observe(v));
+if(location.hash){const t=document.querySelector(location.hash+' details');if(t)t.open=true}
+</script>
+</body></html>
