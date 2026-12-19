@@ -3,7 +3,7 @@
 Each file in updates/ is one patch note. Its clips and pictures live in
 media/<date>/ (the first 10 characters of the file name). No packages needed:
     python build.py
-then open _site/index.html.
+writes index.html; open it to preview, then commit and push it.
 """
 import html
 import json
@@ -12,7 +12,6 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-OUT = ROOT / "_site"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 
 
@@ -143,13 +142,10 @@ def main():
     page = page.replace("{{notes}}", notes)
     guide = (ROOT / "pages" / "how-to-play.md").read_text(encoding="utf-8")
     page = page.replace("{{howto}}", body(guide, "how-to-play"))
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    (OUT / "index.html").write_text(page, encoding="utf-8")
-    shutil.copytree(ROOT / "media", OUT / "media")
-    (OUT / ".nojekyll").write_text("")
-    print(f"built {len(updates)} update(s) into {OUT}")
+    # GitHub Pages serves this folder as it is (main, root): index.html beside media/
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("")
+    print(f"built {len(updates)} update(s) into index.html")
 
 
 if __name__ == "__main__":

@@ -14,8 +14,8 @@ One page: the trailer, Wishlist and Discord buttons, and the patch notes.
    :::
    ```
 
-4. Preview: `python build.py`, then open `_site/index.html`.
-5. Push to `main`. The site rebuilds itself in about a minute.
+4. Run `python build.py`. It writes `index.html`; open it to preview.
+5. Commit everything, `index.html` too, and push to `main`. The site updates in about a minute.
 
 Clips: short, muted mp4, about 640 to 960 wide, under 2 MB each. The newest update opens by itself; older ones fold up.
 
