@@ -17,7 +17,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc)}
-.hero{position:relative;min-height:min(62vw,620px);background:#0c0a0e url(media/site/hero.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+.hero{position:relative;min-height:min(62vw,620px);background:#0c0a0e url(media/site/hero.jpg) 22% center/cover no-repeat;display:flex;align-items:flex-end}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,16,23,.85) 0%,rgba(19,16,23,.35) 45%,rgba(19,16,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(19,16,23,0) 35%)}
 .hero .in{position:relative;z-index:1;max-width:1000px;width:100%;margin:0 auto;padding:40px 16px 28px}
 .hero img{width:min(420px,70vw);display:block}
@@ -55,7 +55,7 @@ figcaption b{display:block;color:var(--ink)}
 .perma{font-size:14px;margin-bottom:20px}
 footer{max-width:1000px;margin:0 auto;padding:24px 16px 48px;color:var(--dim);font-size:14px;border-top:1px solid #2c2533;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--dim)}
-@media (max-width:600px){.hero{min-height:420px;background-position:70% center}.update summary h2{font-size:28px}}
+@media (max-width:600px){.hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(19,16,23,.82) 45%,rgba(19,16,23,.25) 100%)}.hero{min-height:440px;background-position:58% center}.update summary h2{font-size:28px}}
 nav.top{position:sticky;top:0;z-index:3;background:rgba(19,16,23,.94);display:flex;gap:22px;justify-content:center;padding:12px 16px;border-bottom:1px solid #2c2533}
 nav.top a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav.top a:hover{color:var(--acc)}
