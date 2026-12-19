@@ -71,6 +71,11 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #2c2533;vertical-
 th{color:var(--dim);font-weight:600}
 td:first-child{font-weight:600}
 @media (max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
+.card{display:block;background:var(--panel);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);margin:0 0 18px}
+.card img{width:100%;display:block;aspect-ratio:1920/622;object-fit:cover}
+.card .cin{padding:18px 20px}
+.card h2{font-size:32px;margin:8px 0 6px}
+.card:hover h2{color:var(--acc)}
 </style></head><body>
 <header class="hero"><div class="in">
 <img src="media/site/logo.png" alt="SEVER: Ink & Steel">
@@ -83,28 +88,10 @@ td:first-child{font-weight:600}
 <video class="trailer" src="media/site/trailer.mp4" poster="media/site/trailer_poster.jpg" controls preload="none" playsinline></video>
 <h1 class="section" id="patch-notes">Patch notes</h1>
 
-<article class="update" id="2026-12-18-three-new-blades">
-<details open>
-<summary><span class="kind">Major Update</span><span class="date">18 December 2026</span>
-<h2>Three new Blades and Fight a Song</h2><span class="more">Read the notes</span></summary>
-<img class="uhead" src="media/2026-12-18/header.jpg" alt="Three new Blades and Fight a Song">
-<p class="dek">The Harrier, the Mountebank and the Double join Choose Your Duel, and Fight a Song lets you duel to your own music.</p>
-<h3>Three new Blades</h3>
-<p>The Harrier, the Mountebank and the Double are in Choose Your Duel, after the usual run. They're still in development: each is one duel on its own, and they borrow another Blade's music for now. They have their own leaderboards on Normal and Hard, with region boards; no achievements or marks yet. If we retune one, its boards may be reset. Tell us how they feel.</p>
-<ul><li>The Harrier: a hooked glaive that rakes, leaps and snares.</li><li>The Mountebank: a hoop and a handful of knives, thrown from anywhere.</li><li>The Double: a duellist who calls up a copy of himself to cut with him.</li></ul>
-<div class="grid"><figure><video src="media/2026-12-18/choose_your_duel.mp4" muted loop playsinline preload="none"></video><figcaption><b>Choose Your Duel</b>The three new Blades sit after the usual run.</figcaption></figure><figure><video src="media/2026-12-18/harrier.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Harrier</b>A glaive thrust, at full speed and then half.</figcaption></figure><figure><video src="media/2026-12-18/mountebank.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Mountebank</b>A thrust, at full speed and then half.</figcaption></figure><figure><video src="media/2026-12-18/double_pierce.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Double</b>The pierce, at full speed and then half.</figcaption></figure></div>
-<h3>Fight a Song (Zen mode)</h3>
-<p>In the Testing Zone on the title screen: duel a Blade to your own music. Pick a music file and the Blade attacks on the song's beats. Match the rings to deflect, and cut back in the openings. Your score shows at the end of the song.</p>
-<div class="grid one"><figure><video src="media/2026-12-18/fight_a_song.mp4" muted loop playsinline preload="none"></video><figcaption><b>Fight a Song</b>The rings close on the beat. Match them to deflect.</figcaption></figure></div>
-<h3>Fights</h3>
-<ul><li>Delayed attacks now cock back further, so a late swing reads as late.</li><li>A late swing shows a small glint and a tick where the on-time one would have landed.</li><li>Each Blade's last swing carries through into its opening instead of stopping.</li><li>Parrying should feel better.</li><li>Deflects show from the side the blade came.</li><li>The Pale Harvest's hook drops faster and cleaner.</li></ul>
-<div class="grid"><figure><video src="media/2026-12-18/tell_hook.mp4" muted loop playsinline preload="none"></video><figcaption><b>A late swing reads as late</b>The Pale Harvest's hook, on time and then delayed. The late one cocks back further and holds before it drops.</figcaption></figure><figure><video src="media/2026-12-18/glint_all.mp4" muted loop playsinline preload="none"></video><figcaption><b>The glint</b>Every Blade that can delay a swing now glints where the on-time one would have landed.</figcaption></figure><figure><video src="media/2026-12-18/parry.mp4" muted loop playsinline preload="none"></video><figcaption><b>Deflects from the side</b>Each of the Pale Harvest's attacks, deflected. Your blade meets each one from the side it came from.</figcaption></figure></div>
-<p class="sub">Every last swing carries through into the opening</p>
-<div class="grid"><figure><video src="media/2026-12-18/open_millstone.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Millstone</b>The hammer carries on and comes to rest under its own weight.</figcaption></figure><figure><video src="media/2026-12-18/open_harvest_hook.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Pale Harvest, after the hook</b>She sinks where she struck and lets the scythe hang.</figcaption></figure><figure><video src="media/2026-12-18/open_harvest_reap.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Pale Harvest, after the reap</b>She brings the scythe home slowly, with a nod.</figcaption></figure><figure><video src="media/2026-12-18/open_twin.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Twin Gale</b>She pants over her blades, then springs home.</figcaption></figure><figure><video src="media/2026-12-18/open_whetstone.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Whetstone</b>He leans on the slab, nods, then lifts it.</figcaption></figure><figure><video src="media/2026-12-18/open_lamp.mp4" muted loop playsinline preload="none"></video><figcaption><b>The Vigil Lamp</b>She sags and gathers herself before her guard comes back.</figcaption></figure></div>
-<p>As always, send us what you think with Send Feedback in the game, or on the <a href="https://discord.gg/JUSS6ENJPE">Discord</a>.</p>
-<p class="perma"><a href="#2026-12-18-three-new-blades">Link to this update</a></p>
-</details>
-</article>
+<a class="card" href="notes/2026-12-18-three-new-blades/"><img src="media/2026-12-18/header.jpg" alt="" loading="lazy"><div class="cin">
+<span class="kind">Major Update</span><span class="date">18 December 2026</span>
+<h2>Three new Blades and Fight a Song</h2><p class="dek">The Harrier, the Mountebank and the Double join Choose Your Duel, and Fight a Song lets you duel to your own music.</p>
+<span class="more">Read the notes</span></div></a>
 <h1 class="section" id="how-to-play">How to play</h1>
 <section class="guide">
 <h3>The duel</h3>

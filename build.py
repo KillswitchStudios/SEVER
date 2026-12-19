@@ -1,9 +1,12 @@
-"""Builds the SEVER: Ink & Steel site into _site/.
+"""Builds the SEVER: Ink & Steel site.
 
-Each file in updates/ is one patch note. Its clips and pictures live in
-media/<date>/ (the first 10 characters of the file name). No packages needed:
+Each file in updates/ is one update. It becomes its own page, notes/<file name>/,
+laid out like a review page: one section per "## " heading, clips in grids, and the
+post's text in a "::: post" block. Its clips and pictures live in media/<date>/ (the
+first 10 characters of the file name). The home page lists every update as a card.
+No packages needed:
     python build.py
-writes index.html; open it to preview, then commit and push it.
+writes index.html and notes/; open them to preview, then commit and push them.
 """
 import html
 import json
@@ -22,11 +25,11 @@ def inline(text):
     return t
 
 
-def clip(line, media):
+def clip(line, media, root=""):
     parts = [p.strip() for p in line[2:].split("|")]
     src, title = parts[0], parts[1] if len(parts) > 1 else ""
     cap = parts[2] if len(parts) > 2 else ""
-    path = f"media/{media}/{src}"
+    path = f"{root}media/{media}/{src}"
     if src.lower().endswith((".mp4", ".webm")):
         el = (f'<video src="{path}" muted loop playsinline preload="none"></video>')
     else:
@@ -34,7 +37,7 @@ def clip(line, media):
     return (f"<figure>{el}<figcaption><b>{inline(title)}</b>{inline(cap)}</figcaption></figure>")
 
 
-def body(md, media):
+def body(md, media, root=""):
     out, para, items = [], [], []
     lines = md.splitlines()
     i = 0
@@ -49,7 +52,15 @@ def body(md, media):
 
     while i < len(lines):
         s = lines[i].strip()
-        if s.startswith(":::"):
+        if s.startswith("::: post"):
+            flush()
+            inner = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != ":::":
+                inner.append(lines[i])
+                i += 1
+            out.append('<div class="post">' + body("\n".join(inner), media, root) + "</div>")
+        elif s.startswith(":::"):
             flush()
             label = s[3:].strip()
             label = label[len("clips"):].strip() if label.startswith("clips") else label
@@ -57,7 +68,7 @@ def body(md, media):
             i += 1
             while i < len(lines) and lines[i].strip() != ":::":
                 if lines[i].strip().startswith("- "):
-                    figs.append(clip(lines[i].strip(), media))
+                    figs.append(clip(lines[i].strip(), media, root))
                 i += 1
             if label:
                 out.append(f'<p class="sub">{inline(label)}</p>')
@@ -114,28 +125,58 @@ def nice_date(d):
     return f"{int(da)} {months[int(mo) - 1]} {y}"
 
 
-def render_update(u, first):
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def render_card(u):
     head = ""
     if u.get("header"):
-        head = f'<img class="uhead" src="media/{u["media"]}/{u["header"]}" alt="{html.escape(u["title"])}">'
+        head = f'<img src="media/{u["media"]}/{u["header"]}" alt="" loading="lazy">'
     return f"""
-<article class="update" id="{u['slug']}">
-<details{' open' if first else ''}>
-<summary><span class="kind">{html.escape(u.get('kind', 'Update'))}</span><span class="date">{nice_date(u['date'])}</span>
-<h2>{html.escape(u['title'])}</h2><span class="more">Read the notes</span></summary>
-{head}
-<p class="dek">{inline(u.get('dek', ''))}</p>
-{body(u['body'], u['media'])}
-<p class="perma"><a href="#{u['slug']}">Link to this update</a></p>
-</details>
-</article>"""
+<a class="card" href="notes/{u['slug']}/">{head}<div class="cin">
+<span class="kind">{html.escape(u.get('kind', 'Update'))}</span><span class="date">{nice_date(u['date'])}</span>
+<h2>{html.escape(u['title'])}</h2><p class="dek">{inline(u.get('dek', ''))}</p>
+<span class="more">Read the notes</span></div></a>"""
+
+
+def render_page(u, tpl):
+    root = "../../"
+    parts = re.split(r"^## (.+)$", u["body"], flags=re.M)
+    sections, nav = [], []
+    for title, text in zip(parts[1::2], parts[2::2]):
+        sid = slugify(title)
+        nav.append(f'<a href="#{sid}">{inline(title)}</a>')
+        sections.append(f'<h2 id="{sid}">{inline(title)}</h2>\n{body(text, u["media"], root)}')
+    head = ""
+    if u.get("header"):
+        head = f'<header><img src="{root}media/{u["media"]}/{u["header"]}" alt="{html.escape(u["title"])}"></header>'
+    page = tpl
+    for k, v in SITE.items():
+        page = page.replace("{{" + k + "}}", html.escape(v))
+    fill = {"title": html.escape(u["title"]), "kind": html.escape(u.get("kind", "Update")),
+            "date": nice_date(u["date"]), "dek": inline(u.get("dek", "")), "header": head,
+            "nav": "".join(nav), "sections": "\n".join(sections), "slug": u["slug"],
+            "share": f'{root}media/{u["media"]}/{u["header"]}' if u.get("header") else f"{root}media/site/share.jpg",
+            "share_abs": SITE["url"] + (f'media/{u["media"]}/{u["header"]}' if u.get("header") else "media/site/share.jpg"),
+            "dek_text": html.escape(u.get("dek", ""))}
+    for k, v in fill.items():
+        page = page.replace("{{" + k + "}}", v)
+    return page
 
 
 def main():
     updates = sorted((read_update(p) for p in (ROOT / "updates").glob("*.md")),
                      key=lambda u: u["slug"], reverse=True)
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
-    notes = "\n".join(render_update(u, i == 0) for i, u in enumerate(updates))
+    notes = "\n".join(render_card(u) for u in updates)
+    ptpl = (ROOT / "update.html").read_text(encoding="utf-8")
+    if (ROOT / "notes").exists():
+        shutil.rmtree(ROOT / "notes")
+    for u in updates:
+        d = ROOT / "notes" / u["slug"]
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(render_page(u, ptpl), encoding="utf-8")
     page = tpl
     for k, v in SITE.items():
         page = page.replace("{{" + k + "}}", html.escape(v))

@@ -1,12 +1,13 @@
 # SEVER: Ink & Steel website
 
-One page: the trailer, Wishlist and Discord buttons, and the patch notes.
+The home page has the trailer, Wishlist and Discord buttons, a card for every update, and How to play. Each update gets its own page, laid out like a review page: one section per `## ` heading with its clips, then the post's text.
 
 ## Add a patch note
 
 1. Make `updates/YYYY-MM-DD-short-name.md`, copying the newest one. The top block sets the title, date, kind (Major Update, Minor Update, Hotfix), header picture and the one-line summary.
 2. Put its clips and pictures in `media/YYYY-MM-DD/`.
-3. Show clips with a block like this (file | title | caption), one per line:
+3. Each `## Heading` is a section (it gets a link in the page's top bar). End with `## The notes` and the post's exact text inside `::: post` ... `:::`.
+4. Show clips with a block like this (file | title | caption), one per line:
 
    ```
    ::: clips Optional label above the row
@@ -14,8 +15,8 @@ One page: the trailer, Wishlist and Discord buttons, and the patch notes.
    :::
    ```
 
-4. Run `python build.py`. It writes `index.html`; open it to preview.
-5. Commit everything, `index.html` too, and push to `main`. The site updates in about a minute.
+5. Run `python build.py`. It writes `index.html`; open it to preview.
+6. Commit everything, `index.html` and `notes/` too, and push to `main`. The site updates in about a minute.
 
 Clips: short, muted mp4, about 640 to 960 wide, under 2 MB each. The newest update opens by itself; older ones fold up.
 

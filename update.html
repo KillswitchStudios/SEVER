@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | SEVER: Ink &amp; Steel</title>
+<meta name="description" content="{{dek_text}}">
+<meta property="og:title" content="{{title}} | SEVER: Ink & Steel">
+<meta property="og:description" content="{{dek_text}}">
+<meta property="og:image" content="{{share_abs}}">
+<meta property="og:url" content="{{url}}notes/{{slug}}/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131017">
+<link rel="icon" href="../../media/site/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131017;--panel:#1d1823;--ink:#eee8de;--dim:#b3aab8;--acc:#e6965a;--vio:#c278ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header img{width:100%;display:block}
+main{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:1.05}
+h1{font-size:40px;margin:22px 0 8px}
+h2{font-size:30px;color:var(--acc);margin:34px 0 10px}
+p{max-width:68ch}.dim{color:var(--dim)}
+.crumb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 0;font-size:14px}
+.crumb a{color:var(--dim);text-decoration:none}.crumb a:hover{color:var(--acc)}
+.kind{color:var(--vio);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-right:12px}
+nav{display:flex;gap:16px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+nav a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:12px 0}
+.grid.one{grid-template-columns:minmax(0,640px)}
+.sub{font-weight:600;margin-top:22px}
+figure{margin:0;background:var(--panel);border-radius:8px;overflow:hidden}
+video,figure img{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:10px 12px;font-size:15px;color:var(--dim)}
+figcaption b{display:block;color:var(--ink)}
+.post{background:var(--panel);border-radius:8px;padding:6px 18px 12px}
+.post h4{font-family:Inter,system-ui,sans-serif;font-size:17px;margin:16px 0 4px}
+.post ul{padding-left:20px;margin:4px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:36px 0 0}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none}
+.btn.steam{background:var(--acc);color:#1a1210}
+.btn.disc{color:var(--ink);border:2px solid var(--ink)}
+footer{max-width:1000px;margin:0 auto;padding:24px 16px 48px;color:var(--dim);font-size:14px;border-top:1px solid #2c2533;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+</style></head><body>
+{{header}}
+<main>
+<div class="crumb"><a href="../../">SEVER: Ink &amp; Steel</a><a href="../../#patch-notes">All updates</a></div>
+<h1>{{title}}</h1>
+<p><span class="kind">{{kind}}</span><span class="dim">{{date}}</span></p>
+<p class="dim">{{dek}}</p>
+<nav>{{nav}}</nav>
+{{sections}}
+<div class="btns"><a class="btn steam" href="{{wishlist}}">Wishlist on Steam</a><a class="btn disc" href="{{discord}}">Join the Discord</a></div>
+</main>
+<footer><span>&copy; 2026 {{studio}}</span><a href="../../">Home</a><a href="{{wishlist}}">Steam</a><a href="{{discord}}">Discord</a></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.25});
+document.querySelectorAll('figure video').forEach(v=>io.observe(v));
+</script>
+</body></html>
