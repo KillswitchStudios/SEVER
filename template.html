@@ -56,17 +56,37 @@ figcaption b{display:block;color:var(--ink)}
 footer{max-width:1000px;margin:0 auto;padding:24px 16px 48px;color:var(--dim);font-size:14px;border-top:1px solid #2c2533;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--dim)}
 @media (max-width:600px){.hero{min-height:420px;background-position:70% center}.update summary h2{font-size:28px}}
+nav.top{position:sticky;top:0;z-index:3;background:rgba(19,16,23,.94);display:flex;gap:22px;justify-content:center;padding:12px 16px;border-bottom:1px solid #2c2533}
+nav.top a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.top a:hover{color:var(--acc)}
+html{scroll-padding-top:56px}
+.guide{background:var(--panel);border-radius:10px;padding:4px 0 18px}
+.guide > *:not(.grid){margin-left:20px;margin-right:20px}
+.guide h3{font-size:28px;color:var(--acc);margin:26px 20px 6px}
+.guide h4{font-size:22px;margin:22px 20px 4px}
+.guide ul{padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #2c2533;vertical-align:top}
+th{color:var(--dim);font-weight:600}
+td:first-child{font-weight:600}
+@media (max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
 </style></head><body>
 <header class="hero"><div class="in">
 <img src="media/site/logo.png" alt="SEVER: Ink & Steel">
 <p class="tag">One Blade. One Opponent. Do Not Hesitate.</p>
 <div class="btns"><a class="btn steam" href="{{wishlist}}">Wishlist on Steam</a><a class="btn disc" href="{{discord}}">Join the Discord</a></div>
 </div></header>
+<nav class="top"><a href="#patch-notes">Patch notes</a><a href="#how-to-play">How to play</a><a href="#trailer">Trailer</a></nav>
 <main>
-<h1 class="section">Trailer</h1>
+<h1 class="section" id="trailer">Trailer</h1>
 <video class="trailer" src="media/site/trailer.mp4" poster="media/site/trailer_poster.jpg" controls preload="none" playsinline></video>
 <h1 class="section" id="patch-notes">Patch notes</h1>
 {{notes}}
+<h1 class="section" id="how-to-play">How to play</h1>
+<section class="guide">
+{{howto}}
+</section>
 </main>
 <footer><span>&copy; 2026 {{studio}}</span><a href="{{wishlist}}">Steam</a><a href="{{discord}}">Discord</a></footer>
 <script>

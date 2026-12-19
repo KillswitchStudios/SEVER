@@ -18,3 +18,7 @@ One page: the trailer, Wishlist and Discord buttons, and the patch notes.
 5. Push to `main`. The site rebuilds itself in about a minute.
 
 Clips: short, muted mp4, about 640 to 960 wide, under 2 MB each. The newest update opens by itself; older ones fold up.
+
+## Change How to play
+
+Edit `pages/how-to-play.md` (same format; tables work too). Its clips live in `media/how-to-play/`.

@@ -64,6 +64,18 @@ def body(md, media):
                 out.append(f'<p class="sub">{inline(label)}</p>')
             cls = "grid one" if len(figs) == 1 else "grid"
             out.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
+        elif s.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(set(c) <= set("-: ") for c in cells):
+                    rows.append(cells)
+                i += 1
+            i -= 1
+            head = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+            rest = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rest}</tbody></table></div>')
         elif s.startswith("### "):
             flush(); out.append(f"<h4>{inline(s[4:])}</h4>")
         elif s.startswith("## "):
@@ -129,6 +141,8 @@ def main():
     for k, v in SITE.items():
         page = page.replace("{{" + k + "}}", html.escape(v))
     page = page.replace("{{notes}}", notes)
+    guide = (ROOT / "pages" / "how-to-play.md").read_text(encoding="utf-8")
+    page = page.replace("{{howto}}", body(guide, "how-to-play"))
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
