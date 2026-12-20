@@ -10,7 +10,7 @@ dek: Hard is new attacks instead of faster ones, every Blade winds back before h
 
 Hard is no longer just faster. Every Blade has new attacks and new strings on Hard. Each Blade opens with a Hard-only attack, and drinking within his reach gets punished. The Jester's and the Echo's Hard kits are still heavily WIP, but we feel decent about the rest as a first pass.
 
-::: clips One Hard string from each Blade, from behind your hero
+::: clips One of many new strings on Hard, for each Blade
 - millstone.mp4 | The Millstone |
 - harvest.mp4 | The Pale Harvest |
 - redthread.mp4 | The Red Thread |
@@ -24,8 +24,13 @@ Hard is no longer just faster. Every Blade has new attacks and new strings on Ha
 
 ## What to look out for
 
+::: clips
+- glint.mp4 | The glint | The Pale Harvest's hook, first on time, then delayed. The delayed one holds longer at the top and flashes a glint with a tick you can hear.
+:::
+
+**The glint means the blow is off the beat.** Every Blade has a rhythm. When you see the glint at the top of a wind-up, don't deflect on the beat: it is a delayed swing, an extra blow after what looked like the last one, or a fake that looks like another attack. Wait for the drop.
+
 - **The wind-back.** Every Blade now pulls back and holds still for a moment before each blow drops. Hit timings are the same, so watch for the pause.
-- **The glint means off the beat.** It marks a delayed swing, an extra blow, or a fake.
 - **The Jester leaps back** before he throws if you're close, and his knives all fly at one speed.
 - **Normal hits a little softer.**
 
