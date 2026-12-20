@@ -25,7 +25,7 @@ Hard is no longer just faster. Every Blade has new attacks and new strings on Ha
 ## What to look out for
 
 ::: clips
-- glint.mp4 | The glint | The Pale Harvest's hook, first on time, then delayed. The delayed one holds longer at the top and flashes a glint with a tick you can hear.
+- glint.mp4 | The glint | The Pale Harvest's hook, on time on the left and delayed on the right, started together. Watch the delayed one hold at the top and flash the glint, then land after the other. Then again at quarter speed.
 :::
 
 **The glint means the blow is off the beat.** Every Blade has a rhythm. When you see the glint at the top of a wind-up, don't deflect on the beat: it is a delayed swing, an extra blow after what looked like the last one, or a fake that looks like another attack. Wait for the drop.
