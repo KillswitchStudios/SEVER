@@ -1,0 +1,61 @@
+---
+title: Harder, Not Faster, And Prettier
+date: 2026-12-20
+kind: Major Update
+header: header.jpg
+dek: Hard is new attacks instead of faster ones, every Blade winds back before he strikes, and all nine have new looks.
+---
+
+## Hard mode
+
+Hard is no longer just faster. Every Blade has new attacks and new strings on Hard. Each Blade opens with a Hard-only attack, and drinking within his reach gets punished. The Jester's and the Echo's Hard kits are still heavily WIP, but we feel decent about the rest as a first pass.
+
+::: clips One Hard string from each Blade, from behind your hero
+- millstone.mp4 | The Millstone |
+- harvest.mp4 | The Pale Harvest |
+- redthread.mp4 | The Red Thread |
+- twingale.mp4 | The Twin Gale |
+- whetstone.mp4 | The Whetstone |
+- vigil.mp4 | The Vigil Lamp |
+- harrier.mp4 | The Harrier |
+- jester.mp4 | The Jester (WIP) |
+- echo.mp4 | The Echo (WIP) |
+:::
+
+## What to look out for
+
+- **The wind-back.** Every Blade now pulls back and holds still for a moment before each blow drops. Hit timings are the same, so watch for the pause.
+- **The glint means off the beat.** It marks a delayed swing, an extra blow, or a fake.
+- **The Jester leaps back** before he throws if you're close, and his knives all fly at one speed.
+- **Normal hits a little softer.**
+
+## New looks
+
+- Every Blade fights in a place of its own, not a ring.
+- All nine Blades have new outfits and weapons to match their music, and new portraits.
+- The Mountebank is now the Jester, and the Double is now the Echo.
+
+## The notes
+
+::: post
+### Harder, Not Faster, And Prettier
+
+### Hard mode
+
+Hard is no longer just faster. Every Blade has new attacks and new strings on Hard, opens with a Hard-only attack, and punishes a drink taken within his reach. The Jester's and the Echo's Hard kits are still heavily WIP, but we feel decent about the rest as a first pass.
+
+### What to look out for
+
+- The wind-back: every Blade now pulls back and holds still for a moment before each blow drops. Hit timings are the same, so watch for the pause.
+- The glint means off the beat: a delayed swing, an extra blow, or a fake.
+- The Jester leaps back before he throws if you're close, and his knives all fly at one speed.
+- Normal hits a little softer.
+
+### New looks
+
+- Every Blade fights in a place of its own, not a ring.
+- All nine Blades have new outfits and weapons to match their music, and new portraits.
+- The Mountebank is now the Jester, and the Double is now the Echo.
+
+As always, send us what you think with Send Feedback in the game, or on the [Discord](https://discord.gg/JUSS6ENJPE).
+:::
