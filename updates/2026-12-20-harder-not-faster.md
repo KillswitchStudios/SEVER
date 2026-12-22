@@ -62,5 +62,5 @@ Hard is no longer just faster. Every Blade has new attacks and new strings on Ha
 - All nine Blades have new outfits and weapons to match their music, and new portraits.
 - The Mountebank is now the Jester, and the Double is now the Echo.
 
-As always, send us what you think with Send Feedback in the game, or on the [Discord](https://discord.gg/JUSS6ENJPE).
+As always, send us what you think with Send Feedback in the game, or on the [Discord](https://discord.gg/3HYqkVUryS).
 :::

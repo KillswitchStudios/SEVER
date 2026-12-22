@@ -75,5 +75,5 @@ In the Testing Zone on the title screen: duel a Blade to your own music. Pick a 
 - Deflects show from the side the blade came.
 - The Pale Harvest's hook drops faster and cleaner.
 
-As always, send us what you think with Send Feedback in the game, or on the [Discord](https://discord.gg/JUSS6ENJPE).
+As always, send us what you think with Send Feedback in the game, or on the [Discord](https://discord.gg/3HYqkVUryS).
 :::
