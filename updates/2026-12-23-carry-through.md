@@ -70,7 +70,7 @@ Their arena. Their weapon. Your score.
 ## Also
 
 - The Echo tips his hand.
-- Father's Marks have been raised. Some of your medals may drop with them.
+- Father's Marks have moved. Some of your medals may move with them.
 - Ripostes reach when they should.
 - Calmer menus.
 - The Jester cleans up his knives.
