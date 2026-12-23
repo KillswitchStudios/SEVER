@@ -34,6 +34,8 @@ def clip(line, media, root=""):
         el = (f'<video src="{path}" muted loop playsinline preload="none"></video>')
     else:
         el = f'<img src="{path}" alt="{html.escape(title)}" loading="lazy">'
+    if not title:
+        return f"<figure>{el}</figure>"
     return (f"<figure>{el}<figcaption><b>{inline(title)}</b>{inline(cap)}</figcaption></figure>")
 
 
@@ -73,6 +75,8 @@ def body(md, media, root=""):
             if label:
                 out.append(f'<p class="sub">{inline(label)}</p>')
             cls = "grid one" if len(figs) == 1 else "grid"
+            if len(figs) == 1 and "<figcaption>" not in figs[0]:
+                cls = "grid wide"
             out.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
         elif s.startswith("|"):
             flush()
@@ -131,8 +135,9 @@ def slugify(s):
 
 def render_card(u):
     head = ""
-    if u.get("header"):
-        head = f'<img src="media/{u["media"]}/{u["header"]}" alt="" loading="lazy">'
+    pic = u.get("header") or u.get("card")
+    if pic:
+        head = f'<img src="media/{u["media"]}/{pic}" alt="" loading="lazy">'
     return f"""
 <a class="card" href="notes/{u['slug']}/">{head}<div class="cin">
 <span class="kind">{html.escape(u.get('kind', 'Update'))}</span><span class="date">{nice_date(u['date'])}</span>
@@ -147,7 +152,12 @@ def render_page(u, tpl):
     for title, text in zip(parts[1::2], parts[2::2]):
         sid = slugify(title)
         nav.append(f'<a href="#{sid}">{inline(title)}</a>')
-        sections.append(f'<h2 id="{sid}">{inline(title)}</h2>\n{body(text, u["media"], root)}')
+        # a "> line" right under a heading is its tagline, shown above it
+        tag, m = "", re.match(r"\s*> (.+)\n", text)
+        if m:
+            tag, text = f'<p class="tag">{inline(m.group(1))}</p>\n', text[m.end():]
+        sections.append(f'{tag}<h2 id="{sid}">{inline(title)}</h2>\n{body(text, u["media"], root)}')
+    pic = u.get("header") or u.get("card")
     head = ""
     if u.get("header"):
         head = f'<header><img src="{root}media/{u["media"]}/{u["header"]}" alt="{html.escape(u["title"])}"></header>'
@@ -157,8 +167,9 @@ def render_page(u, tpl):
     fill = {"title": html.escape(u["title"]), "kind": html.escape(u.get("kind", "Update")),
             "date": nice_date(u["date"]), "dek": inline(u.get("dek", "")), "header": head,
             "nav": "".join(nav), "sections": "\n".join(sections), "slug": u["slug"],
-            "share": f'{root}media/{u["media"]}/{u["header"]}' if u.get("header") else f"{root}media/site/share.jpg",
-            "share_abs": SITE["url"] + (f'media/{u["media"]}/{u["header"]}' if u.get("header") else "media/site/share.jpg"),
+            "share": f'{root}media/{u["media"]}/{pic}' if pic else f"{root}media/site/share.jpg",
+            "share_abs": SITE["url"] + (f'media/{u["media"]}/{pic}' if pic else "media/site/share.jpg"),
+            "close": f'<p>{inline(u["close"])}</p>' if u.get("close") else "",
             "dek_text": html.escape(u.get("dek", ""))}
     for k, v in fill.items():
         page = page.replace("{{" + k + "}}", v)
