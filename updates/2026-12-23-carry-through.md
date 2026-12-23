@@ -2,6 +2,7 @@
 title: Carry Through
 date: 2026-12-23
 kind: Major Update
+header: header.jpg
 card: card.jpg
 dek: The next cut has already begun.
 close: Or use Send Feedback in the game.

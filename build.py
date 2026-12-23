@@ -157,7 +157,8 @@ def render_page(u, tpl):
         if m:
             tag, text = f'<p class="tag">{inline(m.group(1))}</p>\n', text[m.end():]
         sections.append(f'{tag}<h2 id="{sid}">{inline(title)}</h2>\n{body(text, u["media"], root)}')
-    pic = u.get("header") or u.get("card")
+    # the link preview (Discord, X): the 16:9 card when there is one
+    pic = u.get("card") or u.get("header")
     head = ""
     if u.get("header"):
         head = f'<header><img src="{root}media/{u["media"]}/{u["header"]}" alt="{html.escape(u["title"])}"></header>'
