@@ -36,9 +36,9 @@ All nine are easier to read against their arenas.
 
 ## Know Your Place
 
-> Up is the only good direction
+> The only way is down
 
-Your rank and next mark, live while you fight.
+Your rank and the mark you're holding, live while you fight.
 
 ::: clips
 - place.mp4
