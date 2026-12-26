@@ -45,7 +45,7 @@ Your rank and next mark, live while you fight.
 :::
 
 ::: small
-- place_close.mp4
+- place_close.mp4 | Sample leaderboard
 :::
 
 ## Also
