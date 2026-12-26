@@ -65,7 +65,8 @@ def body(md, media, root=""):
         elif s.startswith(":::"):
             flush()
             label = s[3:].strip()
-            label = label[len("clips"):].strip() if label.startswith("clips") else label
+            small = label == "small"   # one clip at a small size, such as a close-up under a full window
+            label = "" if small else label[len("clips"):].strip() if label.startswith("clips") else label
             figs = []
             i += 1
             while i < len(lines) and lines[i].strip() != ":::":
@@ -75,7 +76,7 @@ def body(md, media, root=""):
             if label:
                 out.append(f'<p class="sub">{inline(label)}</p>')
             cls = "grid one" if len(figs) == 1 else "grid"
-            if len(figs) == 1 and "<figcaption>" not in figs[0]:
+            if len(figs) == 1 and "<figcaption>" not in figs[0] and not small:
                 cls = "grid wide"
             out.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
         elif s.startswith("|"):

@@ -40,6 +40,14 @@ All nine are easier to read against their arenas.
 
 Your rank and next mark, live while you fight.
 
+::: clips
+- place.mp4
+:::
+
+::: small
+- place_close.mp4
+:::
+
 ## Also
 
 - Deathblows hit faster. Hold jump to skip.
